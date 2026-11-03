@@ -9,8 +9,14 @@ node_modules
 
 # Book build output
 _book
+/.quarto/
+_freeze/
+.Rhistory
+.Rproj.user/
 
 # eBook build output
 *.epub
 *.mobi
 *.pdf
+
+**/*.quarto_ipynb

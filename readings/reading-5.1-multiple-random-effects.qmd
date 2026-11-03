@@ -1,0 +1,104 @@
+# Reading 5.1: Multiple Random Effects
+
+```{r include=FALSE}
+library(tidyverse)
+```
+
+## Nested versus crossed factors
+
+Last week we saw examples of crossed factors with the factorial designs, this week we will see both *nested* and crossed factors.
+
+### Crossed factors
+
+Recall from last week that when we have crossed factors, all combinations of the levels of the factors are present in the study. Figure @fig-crossed shows a diagram of crossed factors of "school" with two levels, and "teacher" with three levels. All teachers taught at each school in this example.
+
+```{r fig-crossed, fig.cap="Diagram of two crossed factors, one with two levels and the other with three.", out.width="85%"}
+knitr::include_graphics("images/crossed_diagram.png")
+```
+
+### Nested factors
+
+When one factor is *nested* in another, levels of one factor occur only within one specific level of another factor.  In Figure @fig-nested, the diagram shows teachers nested in schools. We can see that teachers 1 and 2 only taught at school 1 and teacher 3 only taught at school 2.
+
+```{r fig-nested, fig.cap="Diagram of a factor, teacher, nested in the school factor.", out.width="85%"}
+knitr::include_graphics("images/nested_diagram.png")
+```
+
+### Partial crossing
+
+In partial crossing, levels of one factor occur with more than one level of another factor.  However, not all levels of one factor occur with every level of another factor like in full crossing.  This can happen when, for example, a teacher switches schools during the time frame of a study.  In the example schematic below, you can see that teacher 2 taught in both school 1 and school 2 while the other two teachers only taught in one school.  These factors are partially crossed.
+
+#### Crossed random effects
+
+Being able to recognize crossed versus nested factors can be important when those factors are to be treated as random. We will not see any crossed random effects in this class, but a common example of crossed random effects is when working with space-time studies, where multiple study units were measured across time.  Having both time (e.g., year) and space (e.g., plot) factors that you want to treat as random effects often indicates you need a model that allows for crossed random effects. All of the issues of crossed random effects come up with partial crossing, which is why you need to be able to recognize if the factors you are using as random effects are partially crossed.
+
+### Explicit versus implicit naming for nested factors
+
+A common issue when working with factors from different sized physical units, where smaller-sized units are nested in larger-sized units, is to have *implicitely named* factors. However, this can cause confusion. For example, in Table @tbl-eg-data, is plant 3 at site 1 the same as plant 3 at site 2? It is difficult to tell by just looking at the dataset, and a R will not be able to tell that these are two unique plants.  This kind of implicit naming is relatively common, but it makes it more difficult to figure out all the sources of variation that need to be included in a model.
+
+```{r tbl-eg-data}
+df <- data.frame(
+    site = rep(1:3, each = 6),
+    plant = rep(rep(1:3, each = 2), 3),
+    treatment = rep(c("hand pollen", "open pollen"), 9)
+)
+
+kableExtra::kable(
+    df,
+    caption = "Example dataset with implicite naming for plants within sites."
+)
+```
+
+### Making explicit names
+
+I recommend keeping the physical units as distinct variables from the other factors in the dataset.  This will make models (and the dataset) easier to understand.  To do this we need to create explicit names for the physical units in the study.
+
+Making explicit names is often most straightforward to do during data collection.  For example, plants could have been given unique identifiers that were entered in the dataset along with the other collected data.  If we didn't do that, though, we can still create unique names using the other factors in the dataset.
+
+In Table @tbl-eg-data, there was no variable to represent the different plants.  If we had a description of the study design, though, we would know that each plant within a site is unique.  To make unique names for plants, we can combine the site and plant columns. In Table @tbl-eg-data2, it is much easier to see that plant 1 within site 1 is different from plant 1 in site 2 because observations from different sites are associated with unique plant identifiers.
+
+```{r tbl-eg-data2}
+df <- df %>% mutate(
+    plant_id = paste(site, plant, sep = "_"),
+    .before = treatment
+)
+
+kableExtra::kable(
+    df,
+    caption = "Example dataset with a unique plant identifier."
+)
+```
+
+## Studies with different sizes of physical units
+
+This week we will be focusing on study designs where there are different sizes of physical units within the same study.  Sometimes, having different sizes of physical units is due to sub-sampling, such as the designs we saw in week 2, and we can average over the smallest physical units to simplify the analysis.  However, this week our examples will have different factors of interest measured on or applied to physical units of different sizes.
+
+One term you will see for studies like the ones we will see this week, coming from experimental design language, is *split plot*.  The examples this week are actually examples of *blocked split plot designs*.  However, it is unnecessary to use this sort of jargon to describe a study.  It is better practice to clearly describe the study design so anyone can understand what was done without using this statistical jargon.  Even if you do include this kind of language, which is common in some fields, make sure you still thoroughly describe the design rather than relying on this terminology.
+
+### An example experiment with two sizes of units
+
+Figure @fig-split-plot shows an example of an experiment that has multiple sizes of experimental units. At the first level, the researchers have fields that they cut in half. Each half of the field is randomly assigned a treatment, either undisturbed or disturbed soil using tilling. Ignoring the next level of this experiment for a moment, we might recognize this experiment as a complete randomized block design with blocks as fields and halves of fields as our experimental unit to which we apply a soil disturbance treatment (either tilled or not). The statistical model for this first level of the experiment can be written as
+
+$$
+y_{ijk} = \mu + \alpha_j + \gamma_k + \epsilon_{ijk}
+$$
+where $\mu$ is the overall mean, $\alpha_j$ is the effect of the $j^\text{th}$ level of the disturbance factor, $\gamma_k$ is the random block factor for field, and $\epsilon_{ijk}$ is the error term for replicate $i$, where the half-field is the experimental unit ($i$ will just be 1 in this example).
+
+Let's turn our attention to the second level of this experiment. Each half field is split into four plots that are randomly assigned a fertilizer concentration, from no fertilizer to high with two concentrations in between. At this level, within a half-field, we have a completely randomized design for the fertilizer experiment. How do we combine these two experiments and fit one model that allows for multiple sizes of experimental units?
+
+```{r fig-split-plot, fig.cap="Example experiment with multiple sizes of experimental units.", out.width="85%"}
+knitr::include_graphics("images/split_plot_eg.png")
+```
+
+## Statistical model and analysis
+
+You will see that the statistical model gets a bit complicated, but the focus of this week is on the additional random effects. The model for this experiment can be written as
+
+$$
+y_{ijklm} = \mu + \alpha_{i} + \gamma_j + \epsilon_{ijk} + \beta_l + (\alpha\beta)_{il} + u_{ijklm}
+$$
+where the first four terms are as described above (noticed I have changed the subscripts to be consecutive due to how many subscripts we need in this case), with $\beta_l$ as the effect of fertilizer treatment $l$, averaged over disturbance, $(\alpha\beta)_{il}$ is the interaction between disturbance treatment $i$ and fertilizer treatment $l$, and $u_{ijklm}$ is the error term associated with plot replicate $m$. As usual, we have the sum-to-zero constraints on $\boldsymbol \alpha$, $\boldsymbol \beta$, and $(\boldsymbol{\alpha\beta})$, and the iid assumptions for $\bf u$.
+
+### Nested random effects
+
+Notice that we didn't just drop the error term from the block design model for the disturbance experiment. Instead, we model it as a random effect for the half-field, nested within the (random) field effect. This helps to highlight that the error terms *are* random effects, so you have been using mixed models since day one! Fitting this model using `lme4` is relatively easy once the data are structured properly with explicit naming columns. You will get some practice with this in Lab 5.
