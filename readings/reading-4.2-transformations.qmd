@@ -16,29 +16,21 @@ Changing the scale of the response variable with a transformation means we are c
 
 Figure @fig-transform1 is a graphic showing two plots.  In the top plot you can see observations from a variable $Y$ labeled as A-O based on the rank of the particular value (i.e., A represents the lowest observed value and O represents the highest observed value).  The bottom plot shows the same set of values after taking the natural logarithm of $Y$.
 
-```{r fig-transform1, fig.cap="Two number lines, one showing the original space with specific points labeled A - O, the second showing the log-transformed space and where points A - O land on the transformed line.", out.width="85%"}
-knitr::include_graphics("images/log_transform.png")
-```
+![Two number lines, one showing the original space with specific points labeled A - O, the second showing the log-transformed space and where points A - O land on the transformed line.](/images/log_transform.png){#fig-transform1 width=85%}
 
 You can see that the relative spacing among the observations changed after taking the natural logarithm of $Y$ compared to the relative spacing among the original $Y$ values.  Taking the logarithm of a variable is a transformation. Notice that we are not talking about what happens to specific values of $Y$ when we pass them through a certain function, but actually what happens to the whole number line and how a transformation stretches or squishes the original space. For this example, all the space that did lie in the interval (0, 1) got stretched out to $(-\infty, 0)$, while all the space that did lie above 1 got sucked back in, closer to the origin. This dependence between which region of the original $Y$ axis we are talking about and how much that region gets squished or stretched is what defines a *non-linear transformation.*
 
 We can see something similar when using the square root of $Y$.  The relative spacing of the observations changed compared to the original spacing of $Y$.  Taking the square root of a variable is another transformation.
 
-```{r fig-transform2, fig.cap="Two number lines, one showing the original space with specific points labeled A - O, the second showing the square root-transformed space and where points A - O land on the transformed line.", out.width="85%"}
-knitr::include_graphics("images/sqrt_transform.png")
-```
+![Two number lines, one showing the original space with specific points labeled A - O, the second showing the square root-transformed space and where points A - O land on the transformed line.](/images/sqrt_transform.png){#fig-transform2 width=85%}
 
 Figures @fig-transform1 and @fig-transform2 show nonlinear transformations. On the other hand, linear transformations, such as additive shifts, do not change the relative spacing.  In Figure @fig-transform3 you can see that the values on the axis have changed due to a location shift but the spacing among observations is unchanged.  Adding a value to $Y$ is a linear transformation, so it doesn't change relative spacing.
 
-```{r fig-transform3, fig.cap="Two number lines, one showing the original space with specific points labeled A - O, the second showing a linear transformation that shifts the number line by 10.", out.width="85%"}
-knitr::include_graphics("images/shift_transform.png")
-```
+![Two number lines, one showing the original space with specific points labeled A - O, the second showing a linear transformation that shifts the number line by 10.](/images/shift_transform.png){#fig-transform3 width=85%}
 
 Multiplying by a certain constant, or *scaling* the data, is also a linear transformation.  While the values after multiplying $Y$ by 3 have changed, the *relative* spacing of observations is still the same (Figure @fig-transform4).
 
-```{r fig-transform4, fig.cap="Two number lines, one showing the original space with specific points labeled A - O, the second showing a linear transformation that scales the number line by a factor of 3.", out.width="85%"}
-knitr::include_graphics("images/scale_transform.png")
-```
+![Two number lines, one showing the original space with specific points labeled A - O, the second showing a linear transformation that scales the number line by a factor of 3.](/images/scale_transform.png){#fig-transform4 width=85%}
 
 ### Changing relationships
 
@@ -46,9 +38,7 @@ We will generally refer to the transformations that change relative spacing as *
 
 Only when $Y$ is transformed does the relationship of $Y$ vs $X$ change (shown in the lower right subplot).
 
-```{r fig-panel, fig.cap="Panels of $Y$ plotted against $X$. The first three show linear transformations of $Y$, while the final, in the lower-left, shows a non-linear transform of $Y$.", out.width="85%"}
-knitr::include_graphics("images/xy_panel_transforms.png")
-```
+![Panels of $Y$ plotted against $X$. The first three show linear transformations of $Y$, while the final, in the lower-left, shows a non-linear transform of $Y$.](/images/xy_panel_transforms.png){#fig-panel width=85%}
 
 ### Why transform?
 

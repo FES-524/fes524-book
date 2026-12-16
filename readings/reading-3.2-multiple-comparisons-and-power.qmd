@@ -64,9 +64,7 @@ Below are the emmeans built-in adjustments below.  The stars indicate adjustment
 
 Unfortunately, there are going to be situations where the results of a study are inconclusive.  The thinning example from week 2 is one such situation. In Figure @fig-thinning-eg, we can see that the differences between the moderate and heavy thinning versus the light thinning were in the expected direction but were smaller than the practically important difference.  In addition, the confidence intervals are quite wide, encompassing both practically important differences and differences in the "wrong" direction.
 
-```{r fig-thinning-eg, fig.cap="Example results from the week 2 thinning study comparing moderate and heavy thinning treatments to light thinning. The confidence intervals are wide, encompassing both the practically important difference and differences in the opposite direction.", out.width="100%"}
-knitr::include_graphics("images/wk2_thin_eg_results.png")
-```
+![Example results from the week 2 thinning study comparing moderate and heavy thinning treatments to light thinning. The confidence intervals are wide, encompassing both the practically important difference and differences in the opposite direction.](/images/wk2_thin_eg_results.png){#fig-thinning-eg width=100%}
 
 There is nothing we can do about this after the fact.  Investigators need to be up front that little was learned, which can be difficult to admit, especially when journals prefer to publish studies with strong effects and publications carry such weight on a CV (this biases the perception of what we think we know in the scientific community, though).
 

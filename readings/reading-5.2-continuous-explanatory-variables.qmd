@@ -60,17 +60,13 @@ If you are doing confirmatory work, the observed data shouldn't dictate how you 
 
 Figure @fig-anscombe is Anscombe's famous quartet.  The four datasets show identical linear fits even though the underlying shapes of the relationships are very different.
 
-```{r fig-anscombe, fig.cap="Anscombe's quartet. Four datasets that result in identical linear model estimates, but vary dramatically in the relationships between $X$ and $Y$.", out.width="85%"}
-knitr::include_graphics("images/anscombes_quartet.png")
-```
+![Anscombe's quartet. Four datasets that result in identical linear model estimates, but vary dramatically in the relationships between $X$ and $Y$.](/images/anscombes_quartet.png){#fig-anscombe width=85%}
 
 We would be able to see issues of model fit in residuals plots.  Looking for patterns that indicate lack of fit is one of the reasons we make residuals versus fitted and residual versus explanatory variable plots.
 
 Figure @fig-anscombe-resid shows residuals plots from linear models fitted to each dataset in Anscombe's quartet.  You can see clear issues in all plots other than Set 1.
 
-```{r fig-anscombe-resid, fig.cap="Residuals from simple linear models fit to each of Anscombe's datasets.", out.width="85%"}
-knitr::include_graphics("images/anscombe_resids.png")
-```
+![Residuals from simple linear models fit to each of Anscombe's datasets.](/images/anscombe_resids.png){#fig-anscombe-resid width=85%}
 
 #### Linearity and scale
 
@@ -121,9 +117,7 @@ Since the lines are parallel, the differences in mean response among groups does
 
 Figure @fig-para-lines shows an example of a parallel lines model from an analysis of two groups with a continuous variable $X$.  The difference in the mean of $Y$ among the two group is roughly 10 units across the entire range of $X$.
 
-```{r fig-para-lines, fig.cap="Example of a dataset generated using the parallel lines model.", out.width="85%"}
-knitr::include_graphics("images/parallel_lines.png")
-```
+![Example of a dataset generated using the parallel lines model.](/images/parallel_lines.png){#fig-para-lines width=85%}
 
 The parallel lines analysis is what people used to mean when they use the term ANCOVA (which stands for analysis of covariance).  We will just refer to it as a linear model, but, be aware that some people use this term today to mean a linear model with both continuous and categorical variables in it.
 
@@ -133,9 +127,7 @@ The separate lines model is one with an interaction between the categorical and 
 
 An interaction between a categorical and continuous variable indicates we are interested in differences among the slopes for different groups.  The difference in mean response between groups now depends on the value of the continuous explanatory variable, as shown Figure @fig-sep-lines.  The difference in mean $Y$ between groups is around 15 when $X = 2$, but about 35 when $X = 8$.
 
-```{r fig-sep-lines, fig.cap="Example of a dataset generated using the separate lines model.", out.width="85%"}
-knitr::include_graphics("images/sep_lines.png")
-```
+![Example of a dataset generated using the separate lines model.](/images/sep_lines.png){#fig-sep-lines width=85%}
 
 Using an interaction indicates an *a priori* interest in differences in slopes among groups.  When that is the case, the interaction should be kept in the model regardless of any statistical results.  You will report an estimate of the difference in slopes and likely make a graph like the one above to graphically display the results (although you may add confidence ribbons).  You should not take the interaction out and treat it as if the interaction term is exactly 0 if your research question was specifically about a different relationship for different groups.
 

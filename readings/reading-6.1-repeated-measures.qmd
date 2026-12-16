@@ -12,7 +12,7 @@ We refer to a study as having a repeated measures design when the investigators 
 
 Measurements of the same study unit across time is what most people think of when they hear the term *repeated measures*.  However, we can and do have repeated measures through space.  This week's lab example is a study with repeated measures in space.
 
-The big difference in what we are going to be doing this week compared to what we have been doing since we began working with mixed models in week 3 is that we will now assume some sort of pattern to the correlation among repeated measurements.  Usually, with a repeated measures design in space or time, we believe the distance among measurements (in terms of distance in time, space, or space-time ![](images/einstein.jpeg){height=12pt}) is related to the magnitude of correlation between the measurements.  We most often think measurements closer in space or time are more alike, but in some studies we are concerned that things closer in space or time are actually less alike.  We will see examples later to clarify what this all means.
+The big difference in what we are going to be doing this week compared to what we have been doing since we began working with mixed models in week 3 is that we will now assume some sort of pattern to the correlation among repeated measurements.  Usually, with a repeated measures design in space or time, we believe the distance among measurements (in terms of distance in time, space, or space-time ![](/images/einstein.jpeg){height=12pt}) is related to the magnitude of correlation between the measurements.  We most often think measurements closer in space or time are more alike, but in some studies we are concerned that things closer in space or time are actually less alike.  We will see examples later to clarify what this all means.
 
 Having repeated measures can complicate the analysis.  We saw the first complication when we started using random effects to deal with simple repeated measures designs like we had last week.  Allowing for different types of correlation patterns complicates things even further.  So why would we use a repeated measures design?
 
@@ -88,9 +88,7 @@ Let's go through a hypothetical study example and talk about different types of 
 
 Figure @fig-ts a plot of the estimated means from some study with repeated measurements through time.  The repeated factor is time.  There is a second factor that has three levels, represented by the different shapes.  To keep things simple as we talk about research questions, no expression of variability is included on this plot.
 
-```{r fig-ts, fig.cap="Example dataset with three groups all measured repeatedly through time.", out.width="60%"}
-knitr::include_graphics("images/ts_3groups.png")
-```
+![Example dataset with three groups all measured repeatedly through time.](/images/ts_3groups.png){#fig-ts width=60%}
 
 ### Questions that involve time
 
@@ -100,13 +98,9 @@ If the research question involves the repeated factor, we will need to work with
 
 - Example 2: Is the recovery pattern in mean response for the other groups the same as for the control? Comparisons to answer this question will involve estimating differences in mean response across time within a group, such as the component of the figure highlighted in Figure @fig-time-eg2.  However, the way I've worded this really implies a question about differences in the differences in means.  Creating the comparisons of interest is more complicated for such questions.
 
-```{r fig-time-eg1, fig.cap="Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 1 circled.", out.width="60%"}
-knitr::include_graphics("images/ts_time_eg1.png")
-```
+![Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 1 circled.](/images/ts_time_eg1.png){#fig-time-eg1 width=60%}
 
-```{r fig-time-eg2, fig.cap="Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 2 circled.", out.width="60%"}
-knitr::include_graphics("images/ts_time_eg2.png")
-```
+![Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 2 circled.](/images/ts_time_eg2.png){#fig-time-eg2 width=60%}
 
 ### Questions that don't involve time
 
@@ -116,9 +110,7 @@ If the research question doesn't involve the repeated factor directly, the analy
 
 - Example 4: How did the overall change from the beginning to end of the study differ among groups? To answer this question, we could calculate the difference between the first and last measurement for every observation and analyze that as the response variable.  Then we would be back to a simple analysis.  A second option would be to only work with the first and last repeated measures.  While the analysis would still need to account for repeated measures, things are simpler when there are only two repeated measures.
 
-```{r fig-notime-eg1, fig.cap="Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 3 circled.", out.width="60%"}
-knitr::include_graphics("images/ts_notime_eg1.png")
-```
+![Example dataset with three groups all measured repeatedly through time with the relevant variance in the means for example question 3 circled.](/images/ts_notime_eg1.png){#fig-notime-eg1 width=60%}
 
 While the question I wrote above is about the change over the duration of the study, sometimes we will have research questions about differences in means among groups at the end of the study *after accounting for the initial measurement*. The initial measurement would be considered the "baseline".  This baseline variable should be included as a covariate in a model using the final measurement as the response variable rather than taking a difference between the first and last measurement and using that as the response variable.  The difference is a "baseline as covariate" model as compared to a "change from baseline" study.  If relevant to you, a place to start reading about problems with change from baseline is at https://hbiostat.org/bbr/md/change.html#whats-wrong-with-change-in-general.
 
@@ -206,9 +198,7 @@ With positive correlation (i.e., correlation > 0), errors are more alike within 
 
 We have been assuming positive correlation among observations for blocked and other nested designs. This is equivalent to assuming there is some sort of systematic difference among study units; an "average" effect of the unit.  Figures @fig-sp-corr and @fig-pos-temp-corr, you can see positive correlation among observations in space and time, respectively. In Figure @fig-sp-corr, all the units within the first watershed have large measured response values, while the second watershed shows all small responses. In Figure @fig-pos-temp-corr, observations that are close in time tend to collectively be either above or below the mean, but looking at observations farther apart in time, they may be both above, below, or on above and one below with seemingly equal frequency, indicating that the correlation decays through time.
 
-```{r fig-sp-corr, fig.cap="Example of correlation in space. Units measured within a watershed all more similar to one another than they are to units from different watersheds.", out.width="60%"}
-knitr::include_graphics("images/spatial_corr_eg.png")
-```
+![Example of correlation in space. Units measured within a watershed all more similar to one another than they are to units from different watersheds.](/images/spatial_corr_eg.png){#fig-sp-corr width=60%}
 
 ```{r fig-pos-temp-corr, fig.cap="Example of positive correlation in time. Observations that are close together in time tend to be more similar than observations that are far apart in terms of where they are relative to the mean.", out.width="60%"}
 df_post <- tibble(

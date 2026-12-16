@@ -131,9 +131,7 @@ In a hypothetical study, the goal is to compare means of the variable $Y$ for a 
 
 Figure @fig-eg1 shows an example of a field study designed to achieve the research goal where blocking is not needed.
 
-```{r fig-eg1, fig.cap="Study design where blocking is not needed to address research question about the protocol.", out.width="100%"}
-knitr::include_graphics("images/eg_study_no_blocking.png")
-```
+![Study design where blocking is not needed to address research question about the protocol.](/images/eg_study_no_blocking.png){#fig-eg1 width=100%}
 
 You can see the investigators randomly placed 9 plots, represented as rectangles, within the study area.  One factor level of interest was randomly assigned to each one.
 
@@ -143,9 +141,7 @@ In this particular example, soil moisture varies across the whole study area.  T
 
 Figure @fig-eg2 is another example of a field study designed to address the same research goals. In this scenario blocking is needed.
 
-```{r fig-eg2, fig.cap="Study design where blocking was needed to address research question about the protocol, but the blocking variable ended up confounded with the treatment variable.", out.width="100%"}
-knitr::include_graphics("images/eg_study_confounded.png")
-```
+![Study design where blocking was needed to address research question about the protocol, but the blocking variable ended up confounded with the treatment variable.](/images/eg_study_confounded.png){#fig-eg2 width=100%}
 
 The investigators again randomly placed 9 plots within the study area and randomly assigned one of the factor levels of interest to each one.  However, now soil moisture does not vary among plots like it did in the first example.  There is a clear gradient in soil moisture across the study area.
 
@@ -155,9 +151,7 @@ By chance you can see that random assignment led to all of group B being assigne
 
 If investigators knew about the soil moisture gradient in their study area in advance, they would want to block on soil moisture.  An example of this is shown in Figure @fig-eg3.
 
-```{r fig-eg3, fig.cap="Example of a complete randomized block design.", out.width="100%"}
-knitr::include_graphics("images/eg_study_crbd.png")
-```
+![Example of a complete randomized block design.](/images/eg_study_crbd.png){#fig-eg3 width=100%}
 
 Instead of randomly placing all 9 plots across the study area and then randomly assigning the factor level to each plot, investigators randomly placed three plots *within* each soil moisture group.  They then randomly assign one of each of the levels of the protocol of interest within that soil moisture group.  You can see that each of the three soil moisture groups has every level of the protocol of interest in it (A, B, and C).
 

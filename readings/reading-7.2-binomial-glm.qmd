@@ -68,9 +68,7 @@ In this week's example data, the control group demonstrates complete separation 
 
 Complete separation can happen with continuous variables as well.  Figure @fig-comp-sep is a plot showing a binary response variable versus some continuous variable, "distance." You can see that distance perfectly explains presence/absence in this case: all observations below 2 are 0 and all observations above 2 are 1.  These data are completely separated at a distance of 2.
 
-```{r fig-comp-sep, fig.cap="Example of complete separation with a continuous variable.", out.width="60%"}
-knitr::include_graphics("images/complete_sep.png")
-```
+![Example of complete separation with a continuous variable.](/images/complete_sep.png){#fig-comp-sep width=60%}
 
 This can cause issues with the numerical fitting routines that computers use. The "slope" coefficient associated with distance is mathematically defined, but the maximum likelihood estimate is $+\infty$. This is obviously problematic for a computer that can't understand infinity, much less carry out computations up to infinity. A symptom of complete separation will be *extremely* large standard errors along with estimated values of coefficients greater than 4, which on the odds scale are multiplicative effects of $> e^4 \approx 55$. You may also see warning messages about
 

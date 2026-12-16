@@ -177,6 +177,4 @@ We discussed how to interpret results from models with multiple, continuous expl
 
 We can use an *added variable plot* to show the estimated relationship of the variable of interest to the mean response on the original scale, *with the other variable(s) held fixed*.  It is most common to hold all other variables to their means and medians. Figure @fig-add-var shows the estimated relationship between the mean number of species and the size of an island with all other variables in the model fixed at their medians. You will need to report the value you hold other variables to in the plot caption.  You may also want to report this elsewhere in the text.
 
-```{r fig-add-var, fig.cap="Example added variable plot. As discussed in the week 5 readings, I used a rug plot instead of plotting the estimated line on top of the raw data.  Review reasons for this and ask questions about it, as needed.", out.width="60%"}
-knitr::include_graphics("images/added_var_plot.png")
-```
+![Example added variable plot. As discussed in the week 5 readings, I used a rug plot instead of plotting the estimated line on top of the raw data.  Review reasons for this and ask questions about it, as needed.](/images/added_var_plot.png){#fig-add-var width=60%}

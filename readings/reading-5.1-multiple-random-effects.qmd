@@ -12,17 +12,13 @@ Last week we saw examples of crossed factors with the factorial designs, this we
 
 Recall from last week that when we have crossed factors, all combinations of the levels of the factors are present in the study. Figure @fig-crossed shows a diagram of crossed factors of "school" with two levels, and "teacher" with three levels. All teachers taught at each school in this example.
 
-```{r fig-crossed, fig.cap="Diagram of two crossed factors, one with two levels and the other with three.", out.width="85%"}
-knitr::include_graphics("images/crossed_diagram.png")
-```
+![Diagram of two crossed factors, one with two levels and the other with three.](/images/crossed_diagram.png){#fig-crossed width=85%}
 
 ### Nested factors
 
 When one factor is *nested* in another, levels of one factor occur only within one specific level of another factor.  In Figure @fig-nested, the diagram shows teachers nested in schools. We can see that teachers 1 and 2 only taught at school 1 and teacher 3 only taught at school 2.
 
-```{r fig-nested, fig.cap="Diagram of a factor, teacher, nested in the school factor.", out.width="85%"}
-knitr::include_graphics("images/nested_diagram.png")
-```
+![Diagram of a factor, teacher, nested in the school factor.](/images/nested_diagram.png){#fig-nested width=85%}
 
 ### Partial crossing
 
@@ -86,9 +82,7 @@ where $\mu$ is the overall mean, $\alpha_j$ is the effect of the $j^\text{th}$ l
 
 Let's turn our attention to the second level of this experiment. Each half field is split into four plots that are randomly assigned a fertilizer concentration, from no fertilizer to high with two concentrations in between. At this level, within a half-field, we have a completely randomized design for the fertilizer experiment. How do we combine these two experiments and fit one model that allows for multiple sizes of experimental units?
 
-```{r fig-split-plot, fig.cap="Example experiment with multiple sizes of experimental units.", out.width="85%"}
-knitr::include_graphics("images/split_plot_eg.png")
-```
+![Example experiment with multiple sizes of experimental units.](/images/split_plot_eg.png){#fig-split-plot width=85%}
 
 ## Statistical model and analysis
 

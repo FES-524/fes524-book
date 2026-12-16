@@ -1,16 +1,6 @@
 # Preface {.unnumbered}
 
-These are readings and analysis notes for FES 524, a graduate-level course covering linear models, linear mixed models, and basic generalized linear models for non-statisticians, with examples drawn mostly from natural resources. The material could loosely be described as an "experimental design" class.
+These are readings and notes for FES 524, a graduate-level course covering linear models, linear mixed models, and basic generalized linear models for non-statisticians, with examples drawn mostly from natural resources.
 
-The course is taught in a flipped format: each reading below replaces what would otherwise be a lecture, and class meeting time is spent on questions, a low-stakes quiz on the reading, and in-class activities.
+The material covered in this 'book' is supplemental to the lecture slides and notes since a 10-week quarter is too short to cover everything in class. This is a sort of 'flipped classroom' component of the course in which students are expected to read the material and complete a short quiz each week to test knowledge of the material.
 
-Lab periods are dedicated to analyzing a dataset in R based on the topic introduced in that week's reading:
-
-1. Intro to R (t-test)
-2. Separate means model (ANOVA)
-3. Linear mixed model
-4. Factorial linear mixed model
-5. Factorial linear mixed model with nested random effects
-6. Extending the linear mixed model with correlation structures
-7. Binomial generalized linear model
-8. Negative binomial generalized linear model (continuous explanatory variable)

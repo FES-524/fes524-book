@@ -83,9 +83,7 @@ Each study will likely have many sources of variation.  Here are just a few exam
 
 ### Fixed versus random (the classic conundrum)
 
-```{r out.width="50%"}
-knitr::include_graphics("images/fixed_vs_random.jpg")
-```
+![](/images/fixed_vs_random.jpg){width=50%}
 
 In this class, we will only discuss models in which random effects are included for categorical variables. Continuous explanatory variables will always be treated as fixed for our purposes (though there exist models and approaches that bend that rule).
 

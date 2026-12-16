@@ -48,9 +48,7 @@ Let's use the fertilizer and concentration example to explore what an interactio
 
 Figure @fig-int-plot shows what is called an interaction plot for a hypothetical analysis using data collected for the fertilizer-concentration example.  An interaction plot shows the estimated means for every factor combination.  Such plots are most often used as exploratory plots and so should not be used to make statistical inference.  In this case I have included error bars from a fitted model to show there is little variation around the estimated means.  In lab we will add the raw data to our interaction plots to show variation and to make sure we recognize the plot as an exploratory plot.
 
-```{r fig-int-plot, fig.cap="Example interaction plot. The orange colors represent the 1.0 kg/ha concentration treatment, while grey shows the 0.5 kg/ha concentration. The points represent the estimated mean response for each combination of the two factors of interest."}
-knitr::include_graphics("images/interaction_plot.png")
-```
+![Example interaction plot. The orange colors represent the 1.0 kg/ha concentration treatment, while grey shows the 0.5 kg/ha concentration. The points represent the estimated mean response for each combination of the two factors of interest.](/images/interaction_plot.png){#fig-int-plot}
 
 The example in Figure @fig-int-plot shows evidence of an interaction.  The difference in mean response between the 1.0 kg/ha concentration and the 0.5 kg/ha concentration is small and negative for the A fertilizer but large and positive for the B fertilizer.  The effect of one factor variable clearly depends on the value of the other factor variable.
 
@@ -86,9 +84,7 @@ We will again use the fertilizer and concentration example, this time to explore
 
 Figure @fig-noint-plot shows another interaction plot, however, Figure @fig-noint-plot shows the results of a hypothetical analysis where there was no interaction.  You can see in this idealized example that the difference in mean response for the two concentrations is identical for the A fertilizer and the B fertilizer.
 
-```{r fig-noint-plot, fig.cap="Example interaction plot in which there is no interaction between the fertilizer and concentration factors."}
-knitr::include_graphics("images/no_interaction_eg.png")
-```
+![Example interaction plot in which there is no interaction between the fertilizer and concentration factors.](/images/no_interaction_eg.png){#fig-noint-plot}
 
 If needed, here is how we could describe the lack of interaction:
 
