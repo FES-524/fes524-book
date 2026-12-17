@@ -1,6 +1,0 @@
-# Preface {.unnumbered}
-
-These are readings and notes for FES 524, a graduate-level course covering linear models, linear mixed models, and basic generalized linear models for non-statisticians, with examples drawn mostly from natural resources.
-
-The material covered in this 'book' is supplemental to the lecture slides and notes since a 10-week quarter is too short to cover everything in class. This is a sort of 'flipped classroom' component of the course in which students are expected to read the material and complete a short quiz each week to test knowledge of the material.
-

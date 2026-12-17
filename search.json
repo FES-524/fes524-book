@@ -1,0 +1,111 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "FES 524: Natural Resources Data Analysis",
+    "section": "",
+    "text": "Preface\nThese are readings and notes for FES 524, a graduate-level course covering linear models, linear mixed models, and basic generalized linear models for non-statisticians, with examples drawn mostly from natural resources.\nThe material covered in this ‘book’ is supplemental to the lecture slides and notes since a 10-week quarter is too short to cover everything in class. This is a sort of ‘flipped classroom’ component of the course in which students are expected to read the material and complete a short quiz each week to test knowledge of the material.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html",
+    "href": "readings/reading-1.2-scope-of-inference.html",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "",
+    "text": "1.1 The discipline of statistics\nWhen many people think of the discipline of statistics, they think “data analysis”. However, I would argue that data analysis is only one aspect of statistics and that statistics is a broad field that covers many topics (Figure 1.1). There are aspects of statistics that are relevant to different phases of any research project. Responsible conduct of research requires the integration of all these branches of statistical practice.\nWhile aspects of statistical practice are relevant throughout a research project, take note of what is missing from the branches within the discipline of statistics. There is no mention of the research question or the scientific theory the research is based on. Statistical practice is built on top of the science of your field. Your scientific expertise is as crucial to research as statistical practice, and the best research will combine good scientific and good statistical practice. Statistics and scientific research come together as a collaboration between disciplines.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#the-discipline-of-statistics",
+    "href": "readings/reading-1.2-scope-of-inference.html#the-discipline-of-statistics",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "",
+    "text": "Figure 1.1: Venn diagram of components of research included in the discipline of statistics.\n\n\n\n\n\n1.1.1 What is a statistic?\nStatistics is a discipline, but (somewhat confusingly) we also use the word “statistic” to mean a numerical summary that describes a sample. In fact, any numeric value that is calculated from a sample (the data) is a statistic, including the raw data themselves because \\({\\bf y} = I({\\bf y})\\), where \\({\\bf y}\\) is the vector of data and \\(I()\\) is the identity function (i.e., the ‘do nothing’ function). Additional examples of statistics include a difference in means, a mean, a proportion, a median, and frequencies of events.\n\n\n1.1.2 Why we use statistics\nWe use these statistics (i.e., numerical summaries) in a variety of ways and for a variety of reasons. Three primary reasons we use statistics is to describe, to explain, and to predict. For an excellent discussion on these different objectives and how we can use statistics to meet each, see Tredennick et al. (2021).\n\nDescription is most common for exploratory research, where we are learning about something for the first time and we have no scientific theories or past information to help inform our expectations. Exploratory research leads to new research questions. While a mixture of exploratory and confirmatory statistics can appear in a given study, it is important that exploratory work does not inform confirmatory statistics using the same data. This leads to post-selection inference and a form of ‘data dredging’ or ‘p-hacking’. We will discuss this further in later weeks of the course.\nWe use statistics to explain when we use the sample to describe something about a population. Many statistics courses, like this one, are based on statistics-as-explanation from confirmatory studies. That is, we design a study to address a specific research question or set of research questions that are based on current scientific theory. When we explain or confirm, we estimate numerical summaries that help address the question of how well the data conform to a specific theory or hypothesis (often a null hypothesis).\nWe use statistics to predict when we use the sample to describe something about future observations from similar populations. When prediction is the goal, then the statistics we calculate, how we do the analysis, and what we discuss as statistical results is different from those we use for confirmatory analyses for explanation. When the goal is to make predictions, we are most concerned with measures of how well we can make predictions on future data. This is the primary objective of machine learning methods, which we will not cover in any detail.\n\nBoth explanation and prediction involve using sample statistics to ascribe characteristics to members of the population we haven’t seen. This means the sample must be representative of the population of interest. We will discuss representation throughout the course as it is a foundational piece of using data to support scientific claims.\nA single study can use any or all of these three main uses of statistics, but there are important caveats to trying to achieve multiple objectives with the same dataset (Tredennick et al. 2021; Kuchibhotla et al. 2022). As an example of a valid approach to multiple objectives, one may begin with a confirmatory analysis based on prior knowledge, but a “surprise” result might lead to more exploration and description of the sample as a discussion point, which can be used as a springboard when planning future research paths. It’s important to note that the unexpected result did not lead the researcher to reanalyze or redo the confirmatory analysis, but that the exploratory results enter through discussion points without \\(p\\)-values or confidence intervals. Similarly, it’s important to note that, somewhat surprisingly, predictions from confirmatory parameter estimates may not give the best predictions (Hastie et al. 2009). Statistics is full of unfortunate realities that we often cannot have our cake and eat it, too.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#sampling",
+    "href": "readings/reading-1.2-scope-of-inference.html#sampling",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.2 Sampling",
+    "text": "1.2 Sampling\nStatistics involves taking a sample. If we could get information on the entire population, we wouldn’t need statistics; instead we could simply state exactly what the population looks like.\nWhat does it mean to take a sample from a population? How well does any individual sample describe the population? Are statistics estimated from a sample always good estimates of what is happening in the population? Think about these questions and use the app below to explore sampling. The ultimate goal of the app is to explore the central limit theorem, which should be review for you, but along the way it touches on important aspects of sampling for you to think about.\nhttp://mfviz.com/central-limit/",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#distributions",
+    "href": "readings/reading-1.2-scope-of-inference.html#distributions",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.3 Distributions",
+    "text": "1.3 Distributions\nYou will find distributions play an important role in the discipline of statistics and in this course. What is a distribution?\nA distribution is a description of the relative frequency of the different values of a variable.\nFigure 1.2 shows a simple example of the frequency of a simple integer variable as a table.\n\n\n\n\n\n\nFigure 1.2: Simple frequency table of a sample from an integer-valued random variable.\n\n\n\nAlternatively, we could represent the same sample distribution via a histogram ( Figure 1.3).\n\n\n\n\n\n\nFigure 1.3: Simple histogram of a sample from an integer-valued random variable.\n\n\n\nThere are both continuous and categorical (that is, discrete) distributions, depending on the variable type.\nContinuous variables can be constrained to subsets of the real number line (e.g., between 0 and 1, inclusive, denoted [0, 1]) or potentially take any real number \\((-\\infty, \\infty)\\), as long as they are continuous in the set.\nExamples of categorical variables include non-negative integers (e.g., {0, 1, 2, 54, 78, 190}) and presence/absence ({0, 1}).",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#study-design",
+    "href": "readings/reading-1.2-scope-of-inference.html#study-design",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.4 Study design",
+    "text": "1.4 Study design\nIt is impossible to separate statistical analyses from the study design, since the study design directly informs what kind of analysis might be appropriate. The description of the study design needs to include a clear definition of any response variables, assignment protocols, how samples were selected, and the unit of replication for all variables of interest. All groupings must be accurately described using consistent language.\nWe will spend time throughout the course reading example study designs and using them to describe the scope of inference for study results and to come up with an appropriate statistical model for analysis.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#scope-of-inference",
+    "href": "readings/reading-1.2-scope-of-inference.html#scope-of-inference",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.5 Scope of inference",
+    "text": "1.5 Scope of inference\nThe scope of inference is the set of conditions and objects to which the conclusions from the research will apply. This is based on the study design; i.e., how the sample was taken.\nThe conditions for the scope of inference are elements from the study design. These are specific to an individual study, but there are some general categories that are going to be common parts of the scope of inference.\n\nPhysical units: The physical units that are sampled, such as, e.g., plots, stands, trees, and watersheds.\nGeographic units: Where the study takes place. For example, the Great Basin, the Coast Range, or western Oregon are all examples of the geographic conditions that could affect scope of inference.\nBiological units: Biological conditions, such as a specific species that is part of the study, an age range of the organisms sampled, or some subpopulation of a species.\nTemporal units: The specific time the study takes place. This could be a single year, a range of years, conditions during nights for some time frame, etc.\n\nA research question should explicitly include the scope of inference. In the example below, notice how biological and geographic conditions are included as part of the question so the scope of inference is explicitly stated.\n\nDoes a reduction in thinning intensity increase the 5-year growth increment in 25-30 year-old Douglas-fir trees in western Oregon?\n\n\n1.5.1 Example of extending the scope of inference\nSome studies will have a narrow scope of inference based on the study design and the sample taken. If you have a narrow scope of inference, you need to acknowledge it. However, it is possible in some cases to extend a narrow scope of inference based on scientific expertise. This does not involve simply stating that the scope is wide instead of narrow. Instead, justification based on current scientific knowledge needs to be used to say why the scope is wider and what population your sample can reasonably represent.\nBelow is an example of how to extend a narrow scope of inference from the Hayes et al. paper “Response of birds to thinning young Douglas‐fir forests”, published in Ecological Applications in 2003.\nNote that they first acknowledge the narrowest scope of inference and talk about populations that inference should not be extended to because it can’t be scientifically justified. They then discuss why the scope of inference is likely wider than it appears, using scientific justification based on how their results fit into the science of their specific field. This is the sort of thing you need to do if you think your study has a wider scope even though the sample is extremely limited.\n\nOur study was restricted to 35–45-yr-old Douglas fir stands in the northern Oregon Coast Range. Our results may not be applicable to substantially different thinning intensities, and should not be applied to much more intensive treatments, such as shelterwood treatments.\n\n\nStrongest inference can be applied to forests of similar structure in the same region. However, as our findings are generally consistent with what is known about the natural history for most of the species that we examined, we believe it is likely that our results can be applied to the same species in other geographic regions with coniferous forests of similar structure.\n\n\n\n1.5.2 Representation\nThe goal of a study is most often to make inference to something more extensive than the sample taken. When we talk about representation we are talking about which population the sample represents. You will hear the term representative sample to refer to a sample that represents some population of interest.\nWhich population the sample can be used to make inference to is an important part of study planning. Researchers must balance having a wide scope of inference with controlling known sources of variability.\nIf they have limited resources, researchers may decide to focus on a very specific portion of the population. While this will narrow the scope of inference, it also decreases the variability that needs to be sampled across and they will need fewer samples to obtain a representative sample. If the sample needs to represent an extensive population that encompasses a lot of different conditions, more samples will be needed in order to get a sample that is representative of the population because of the variability that must be sampled across.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#randomization",
+    "href": "readings/reading-1.2-scope-of-inference.html#randomization",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.6 Randomization",
+    "text": "1.6 Randomization\nRandomization is an important element of study design. How randomization is used depends on what kind of study you are doing.\n\n1.6.1 Random assignment\nWhen doing a designed experiment, units of interest can be randomly assigned to the protocol of interest by the investigator. Random assignment helps ensure that observed differences are due to the protocol under investigation and not to an unidentified cause. Random assignment of a treatment or protocol of interest is what allows us causal inferences. In other words, with a sound experimental design, we can interpret differences among treatment groups as being caused by the treatments.\n\n\n1.6.2 Random selection\nUnlike experiments, observational studies rarely allow for random assignment. Units often already exist in groups or with specific characteristics of interest prior to selection for measurement. The investigator can only select which units to measure. Random selection ensures that the effects we observe are reasonably believed to be true for the whole set of units we have selected from (the population), not just for the subset we observed.\nRandom selection is used to justify a scope of inference that is wider than only the sampled units. However, any single sample based on random selection can be poorly representative of the population, as you saw in the simulation app you looked at earlier.\n\n1.6.2.1 Other sampling methods\n\nHaphazard sampling is when the investigator chooses units to sample by some method that doesn’t involve taking a statistically random sample. This is often incorrectly referred to as “random”, using the word random as it is defined outside of science as “chosen without method or conscious decision”. It is difficult to justify a haphazard sample has a scope of inference wider than the sample, and there have been examples that show that someone choosing samples haphazardly can unconsciously bias the result (Zvereva and Kozlov 2019).\nProfessional judgment sampling involves working with an expert to explicitly choose samples that represent that population of interest. This involves more scientific expertise about the study area or study organisms than usually exists, but such a sample can work very well for getting a representative sample of the larger population.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#replication",
+    "href": "readings/reading-1.2-scope-of-inference.html#replication",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.7 Replication",
+    "text": "1.7 Replication\nReplication is the repetition of independent applications of a treatment or protocol. Some studies will have multiple protocols and multiple levels of replication, where one size of unit is a replicate of one protocol while another size of unit is the replicate of another protocol.\nWe will practice identifying the replicate throughout the quarter.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  },
+  {
+    "objectID": "readings/reading-1.2-scope-of-inference.html#references",
+    "href": "readings/reading-1.2-scope-of-inference.html#references",
+    "title": "1  Reading 1.2: Scope of Inference",
+    "section": "1.8 References",
+    "text": "1.8 References\n\n\n\n\n\n\nHastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. The Elements of Statistical Learning. Springer Series in Statistics. Springer. https://doi.org/10.1007/978-0-387-84858-7.\n\n\nKuchibhotla, Arun K., John E. Kolassa, and Todd A. Kuffner. 2022. “Post-Selection Inference.” Annual Review of Statistics and Its Application 9 (1): 505–27. https://doi.org/10.1146/annurev-statistics-100421-044639.\n\n\nTredennick, Andrew T., Giles Hooker, Stephen P. Ellner, and Peter B. Adler. 2021. “A Practical Guide to Selecting Models for Exploration, Inference, and Prediction in Ecology.” Ecology 102 (6): e03336. https://doi.org/10.1002/ecy.3336.\n\n\nZvereva, Elena L., and Mikhail V. Kozlov. 2019. “Biases in Studies of Spatial Patterns in Insect Herbivory.” Ecological Monographs 89 (3): e01361. https://doi.org/https://doi.org/10.1002/ecm.1361.",
+    "crumbs": [
+      "Week 1: Scope of Inference",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reading 1.2: Scope of Inference</span>"
+    ]
+  }
+]
