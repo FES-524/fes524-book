@@ -1,0 +1,118 @@
+
+# Preliminaries
+
+## Appropriate language
+
+Learning to use appropriate and precise language in descriptions of your research question and study design is an important part of this class. When we informally discuss our study with peers we often skip doing this, but when it comes to formally writing things down in a manuscript we need to be more careful.
+
+### Research question
+
+When writing a research question, we should state exactly what we are interested in.  It is not uncommon to see the question stated something like "*We want to know if the groups differ*." That is not specific enough for a formal setting, such as a thesis or manuscript.  We need to be clear about *which* differences we are interested in, among many other details that are left out of this simple and vague statement.
+
+Figure @fig-groupdiffs shows an example of a graph showing histograms of the raw data for samples from three groups.  We stated we wanted to know if the groups differ.  But distributions can differ in many ways.  Do we want to know if the variances differ?  The ranges differ?  The means differ?  Or something else?  Be specific about exactly what you are interested in within your research question.
+
+```{r}
+#| label: "fig-groupdiffs"
+#| fig-cap: "Example of histograms of samples from three groups in which the mean differs but the variance is constant."
+#| out-width: "50%"
+
+
+library(tidyverse)
+set.seed(2033)
+n <- 100
+
+df <- tibble(
+    group = as.character(
+        rep(1:3, each = n)
+    ),
+    y = rnorm(
+        n * 3,
+        mean = rep(c(1,3,5), each = n),
+        sd = 0.5
+    )
+)
+
+ggplot(data = df, aes(x = y, fill = group)) +
+    geom_histogram(color = "black", alpha = 0.8, position = "identity") +
+    theme_classic() +
+    theme(legend.position = "none") +
+    scale_fill_manual(
+        values = PNWColors::pnw_palette("Bay", 3)
+    ) +
+    ylab("") +
+    xlab("")
+```
+
+An example of a research question that includes specific language:
+
+> "Of primary interest were differences in mean 5-year diameter growth between the light thinning treatment (remaining density 325 tpa) and the other two more intensive thinning treatments, moderate (remaining density 225 tpa) and heavy (remaining density 100 tpa) thinning, respectively."
+
+### Language about response variables
+
+Sometimes we end up working with complicated response variables.  This is particularly true when we average over subsamples to work on the scale of the replicate of some protocol.  In this case, our response variable itself is a sample average.
+
+When describing the results of an averaged response variable, we will end up talking about differences in "mean average response variable".  This is perfectly appropriate, but can feel a little awkward.  If you want to avoid that sort of language you can define a term to use for the averaged response variable early in your text and use it throughout the rest of the paper.  Be careful to be consistent; don't go back and forth using multiple terms to refer to the same response variable.
+
+Example language defining a new term:
+
+> "This averaged 5-year diameter growth will be referred to as the site growth increment throughout this paper."
+
+### Results
+
+Similarly, the language used to talk about your results must always reflect the specific statistics you were interested in estimating or comparing.  For linear models, which is the focus of this class, this will generally be differences in means or medians.
+
+Examples of language that can be used to discuss results:
+
+- *On average*
+
+- *Mean* site growth increment
+
+- *Median* average diameter growth
+
+Many studies you hear about in the news were interested in differences in means or medians (measures of location).  When you hear a breathless report about some new study results, mentally add "on average" to the reported conclusions and consider how that changes how you think about what you heard.
+
+## Notation
+
+It is important to recognize that mathematical notation in statistics can vary across references, even though there are some general conventions (e.g., putting a *hat* on estimates, like $\hat \beta$). It is therefore critical to define any and all notation you end up using within the current text. For example, $\mu$ may denote the population mean in one paper and the log-normal location parameter for a log-normal distribution in another. Do not assume the meaning of any notation or assume your readers will understand your notation without an explicit definition.
+
+
+### General notation for this class
+
+:::{.callout-note}
+The following notation definitions are my general conventions, but I may stray from these definitions at times. If so, I will define the notation, but please stop me and ask about notation if I forget!.
+:::
+
+- Capital letters (e.g. $Y,\ X,\ Z$) generally denote a *random variable*, such as a response variable *before it is measured in an experiment*.
+
+- Lower case letters (e.g. $x,\ y,\ z$) generally denote *realizations* of a random variable, or fixed, known values.
+
+- Greek letters (e.g., $\alpha,\ \beta$) generally denote model / population *parameters*.
+
+- Greek letters with 'hats' (e.g., $\hat \beta$) denote estimates (i.e., statistics from data) of population parameters.
+
+- Boldface letters denote vectors or matrices, with lower-case as vectors (e.g., $\mathbf{v}$) and upper case as matrices (e.g., $\mathbf{X}$).
+
+- $\top$: Matrix transpose
+
+
+#### (Generalized) Linear model notation
+
+- $\mu$: A population mean parameter.
+
+- $\alpha$: A *treatment effect*, or deviation from a global or group mean.
+
+- $\beta$: A *treatment effect* in the *effect parameterization*, or a regression coefficient in the *regression parameterization*.
+
+- $u$: Random group-level effect (i.e., deviation from the mean).
+
+- $\sigma^2$: A variance parameter.
+
+- $\psi$: Dispersion parameter in a GLM.
+
+- $g()$: The link function in a GLM
+
+- $\epsilon_i$: The random deviation / error term associated with the $i^\text{th}$ unit. 
+
+
+
+

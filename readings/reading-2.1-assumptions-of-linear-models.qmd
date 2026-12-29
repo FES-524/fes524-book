@@ -1,4 +1,4 @@
-# Reading 2.2: Assumptions of Linear Models
+# Review of Linear Models
 
 ```{r setup, include=FALSE}
 library(tidyverse)
@@ -6,43 +6,17 @@ library(patchwork)
 set.seed(6523)
 ```
 
-## Checking model assumptions
+## The simple linear model
 
-Checking model assumptions is an important part of statistical analysis. Think back to lecture and the assumptions we had to make in order to derive the model of exponentially-distributed wait times between bird calls. We often prefer simple models (i.e., the principle of [Occam's razor](https://en.wikipedia.org/wiki/Occam%27s_razor)), but, in general, the simpler the model the stronger the assumptions. We need to have a way of checking those assumptions against the data to ensure our results are valid.
+When we fit a simple linear model to data, we are interested in the relationship between two variables, $X$, the explanatory variable (also called the independent variable, predictor variable, or *covariate*), and $Y$, the response variable (also called the dependent variable). This *relationship* is *linear* by assumption, meaning that a one-unit increase in $X$ results in the same increase in $Y$, **on average**, no matter where we are along the $x$-axis. Mathematically, we write
 
-Since the assumptions for linear models are primarily about the model errors, we have to actually fit a model before we can check if the assumptions have been reasonably met.  This can lead to a bad habit of looking at model results *prior* to checking model assumptions.
+$$
+y_i = \beta_0 + \beta_1 x_i + \epsilon_i
+$$ {#eq-slm}
 
-This is an approach I see a lot:
+for $i = 1,2,...,n$ sample pairs $(x_i, y_i)$. 
 
-1. Fit model in R
-
-2. `anova(model)`
-
-3. `summary(model)`
-
-In this approach, the analyst is looking at statistical results (using `anova()` and `summary()` prior to verifying the model is valid. This is poor statistical practice.  In this class we will focus on using better statistical practice, where we make inference from models (i.e., look at results from models) only after making sure assumptions are reasonably met.
-
-A better approach would be to:
-
-1. Fit model in R
-
-2. Check model assumptions
-
-3. If assumptions not met, adjust the model
-
-4. Once we have a model where assumptions are reasonably met, extract results to make statistical inference (e.g., `anova()`, `summary()`, `emmeans()`)
-
-### How to check model fit
-
-We will be focusing on graphical checks of assumptions throughout the quarter.  You will practice writing a succinct but thorough description of these graphical checks of assumptions and the results of those checks on assignments.
-
-Using graphical checks for assumptions can feel subjective.  This is because checking assumptions is subjective.  Checking assumptions is always a judgment call, no matter how it is done.
-
-Many people want to use statistical hypothesis tests to check assumptions because hypothesis tests have a veneer of objectivity.  While we won't use such tests in this class, it is possible to use hypothesis tests in addition to graphical checks of assumptions.  However, you should minimize their use and never rely solely on hypothesis tests to check assumptions.
-
-Make sure you understand that, first, hypothesis tests don't return dichotomous results (will discuss this in detail in lecture).  Second (and worse), hypothesis tests are extremely influenced by sample size.  Minimal departures from an assumption will lead to tiny p-values if the sample size is large enough.  Large departures from an assumption can still lead to large p-values if the sample size is small enough.  Unless you have established a way to define a practically important departure for an assumption, the issue of sample size makes hypothesis tests fairly unhelpful for checking assumptions.
-
-For assumptions about model errors, we use an estimate of the errors (assuming the model is an reasonable approximation to the data-generating process) for graphically checking assumptions.  The residuals of a model (observed value minus model estimated value) are the estimates of the model errors.
+It is important to recognize that we assume that the $x_i$ are fixed for $i=1,2,...,n$ and only the errors, $\epsilon_i$, are random (meaning $y_i$ are random since they are functions of the errors). The interpretation of this formulation is that all of our inference assumes we would **reuse the same** $x_i$ in a replicate experiment or sampling regime. This is often intuitive in an experimental setting, but perhaps less so in a sampling-based or observational study. For example, if we are interested in the dosage of a pesticide that can be applied to the base of trees, it makes sense to use the same set of dosages that another lab used when attempting to replicate their findings. However, it is harder to imagine randomly sampling locations in a replicate stand of trees and recovering the same canopy cover values ($X$) when conducting a sampling-based study relating canopy cover $X$ to understory seedling survival ($Y$). In these cases, we must lean on the assumptions of statistical linear models a little more heavily (namely, linearity and homoskedastic errors).
 
 ## Linear model assumptions
 
@@ -222,44 +196,45 @@ box2 <- qplot(y = rlnorm(20, sdlog = 2) - 1, geom = "boxplot") +
 box1 + box2
 ```
 
-## Reporting results
 
-Once you have a model that you have deemed to have reasonably met all assumptions, you can report results from that model (note that we are assuming the "adjustments" we made to the model do not include variable selection steps, but rather adjustments to how the errors are modeled). These should include estimates and confidence intervals to answer all questions of interest.  Results can also include $p$-values from hypothesis tests, although this is not required and should only be used in a thoughtful way (see for example @wasserstein2016_pvals, @wasserstein2019_beyond_pvals).
+## Checking model assumptions
 
-### Hypothesis tests
+Checking model assumptions is an important part of statistical analysis. Think back to lecture and the assumptions we had to make in order to derive the model of exponentially-distributed wait times between bird calls. We often prefer simple models (i.e., the principle of [Occam's razor](https://en.wikipedia.org/wiki/Occam%27s_razor)), but, in general, the simpler the model the stronger the assumptions. We need to have a way of checking those assumptions against the data to ensure our results are valid.
 
-Overall tests of default null hypotheses are generally not particularly interesting. For example, remember that in a separate means model the overall null hypothesis is very coarse:
+Since the assumptions for linear models are primarily about the model errors, we have to actually fit a model before we can check if the assumptions have been reasonably met.  This can lead to a bad habit of looking at model results *prior* to checking model assumptions.
 
-$H_0$: All group means are the same
+This is an approach I see a lot:
 
-$H_A$: At least one of the group means is different than the others
+1. Fit model in R
 
-In addition, tests of hypotheses are done by assuming the null hypothesis is true.  Many times we have designed a study because we think our protocol has an effect.  We likely wouldn't waste time or money if we didn't think there was an effect *a priori*!
+2. `anova(model)`
 
-Another difficulty with hypothesis tests is how to interpret a large $p$-value.  If you are using Fisherian hypothesis tests, you can never conclude that that the null hypothesis is true (note that you cannot conclude that the alternative hypothesis is true based on a null hypothesis test either).  Supposedly, Sir Ronald Fisher, when asked how to interpret a large p-value, said "Get more data" ([citation](https://www.fharrell.com/post/errmed/)).
+3. `summary(model)`
 
-Issues with using p-values have been and continue to be much discussed throughout the statistics community and the topic of p-values is something we will revisit throughout the term.  A good place to start in understanding p-values is the "ASA statement on statistical significance and p-values" [@wasserstein2016_pvals].
+In this approach, the analyst is looking at statistical results (using `anova()` and `summary()` prior to verifying the model is valid. This is poor statistical practice.  In this class we will focus on using better statistical practice, where we make inference from models (i.e., look at results from models) only after making sure assumptions are reasonably met.
 
-Throughout this course, we will practice using appropriate language for reporting statistics.
+A better approach would be to:
 
-### Estimates and confidence intervals
+1. Fit model in R
 
-Plan on reporting estimates and confidence intervals for all comparisons or effects of interest.  A common mistake is to only report confidence intervals for those comparisons that have small $p$-values, but this is not good statistical practice.  See principles 3, 5, and 6 of the ASA's statement on $p$-values.
+2. Check model assumptions
 
-I generally subscribe to the idea of thinking of confidence intervals as compatibility intervals, which are interpreted as the set of values that could plausibly be the "true effect" given the data at hand and the modeling assumptions.  This is a slightly inaccurate interpretation of a confidence interval *per se*, but is useful in practice. Check out this short blog post about this from one of the leading thinkers in statistics: [https://statmodeling.stat.columbia.edu/2022/04/05/confidence-intervals-compatability-intervals-uncertainty-intervals/](https://statmodeling.stat.columbia.edu/2022/04/05/confidence-intervals-compatability-intervals-uncertainty-intervals/).
+3. If assumptions not met, adjust the model
 
-I would generally not recommend you report the confidence interval and then use it as a hypothesis test by checking if the null value is in the interval (despite the fact that many expressions for confidence intervals are derived by *inverting* a hypothesis test).  If you want to do a hypothesis test, go ahead and report a $p$-value (along with the other relevant information of the test, e.g., degrees of freedom). After all, that's what null hypothesis testing was designed for. When you report confidence intervals, focus on the values in the confidence interval as a way to discuss if plausible values for the estimate are *practically* important.
+4. Once we have a model where assumptions are reasonably met, extract results to make statistical inference (e.g., `anova()`, `summary()`, `emmeans()`)
 
-### Making conclusions
+### How to check model fit
 
-The primary focus when making conclusions based on the statistical results should be on practical importance.  Too often investigators skip defining what value would indicate practical importance and instead focus on the null value (0 for linear models).  Few differences are exactly 0, and results cannot be interpreted into scientific findings without some idea of what an important difference might be.  You will define a practically important value to use in the conclusions from the analysis you do for your final project.  Every assignment example has a practically important difference defined to use when making conclusions.
+We will be focusing on graphical checks of assumptions throughout the quarter.  You will practice writing a succinct but thorough description of these graphical checks of assumptions and the results of those checks on assignments.
 
-Some sort of graphic should be used to support the conclusions in most cases.  This graphic should be "stand-alone", meaning everything in the graphic is defined in the caption.
+Using graphical checks for assumptions can feel subjective.  This is because checking assumptions is subjective.  Checking assumptions is always a judgment call, no matter how it is done.
 
-### Limitations
+Many people want to use statistical hypothesis tests to check assumptions because hypothesis tests have a veneer of objectivity.  While we won't use such tests in this class, it is possible to use hypothesis tests in addition to graphical checks of assumptions.  However, you should minimize their use and never rely solely on hypothesis tests to check assumptions.
 
-The limitations of a study involve things that may have gone wrong in the current study as well as recommendations on things to change for future studies.  Limitations could involve, e.g., limitations on inference and concerns about making management recommendations on a single small study.  For example, the scope of inference could be a limitation if it is very narrow.
+Make sure you understand that, first, hypothesis tests don't return dichotomous results (will discuss this in detail in lecture).  Second (and worse), hypothesis tests are extremely influenced by sample size.  Minimal departures from an assumption will lead to tiny p-values if the sample size is large enough.  Large departures from an assumption can still lead to large p-values if the sample size is small enough.  Unless you have established a way to define a practically important departure for an assumption, the issue of sample size makes hypothesis tests fairly unhelpful for checking assumptions.
 
-We will practice identifying and discussing limitations throughout the course.
+For assumptions about model errors, we use an estimate of the errors (assuming the model is an reasonable approximation to the data-generating process) for graphically checking assumptions.  The residuals of a model (observed value minus model estimated value) are the estimates of the model errors.
+
+
 
 ## References

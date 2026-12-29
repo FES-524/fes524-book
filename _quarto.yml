@@ -13,13 +13,14 @@ book:
   repo-actions: [edit, issue]
   chapters:
     - index.qmd
-    - part: "Week 1: Scope of Inference"
+    - part: "Week 1: Introduction"
       chapters:
-        - readings/reading-1.2-scope-of-inference.qmd
-    # - part: "Week 2: Statistical Models and Assumptions"
-    #   chapters:
-    #     - readings/reading-2.1-sources-of-variation.qmd
-    #     - readings/reading-2.2-assumptions-of-linear-models.qmd
+        - readings/reading-1.1-scope-of-inference.qmd
+        - readings/reading-1.2-language-terminology.qmd
+    - part: "Week 2: Linear Models and Assumptions"
+      chapters:
+        - readings/reading-2.1-assumptions-of-linear-models.qmd
+        - readings/reading-2.2-inference-from-linear-models.qmd
     # - part: "Week 3: Random Effects, Blocking, and Power"
     #   chapters:
     #     - readings/reading-3.1-random-effects-blocking.qmd

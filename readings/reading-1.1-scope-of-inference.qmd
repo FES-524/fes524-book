@@ -1,6 +1,5 @@
-# Reading 1.2: Scope of Inference
 
-## The discipline of statistics
+# The discipline of statistics
 
 When many people think of the discipline of statistics, they think "data analysis". However, I would argue that data analysis is only one aspect of statistics and that statistics is a broad field that covers many topics (@fig-stat-discipline). There are aspects of statistics that are relevant to different phases of any research project. Responsible conduct of research requires the integration of all these branches of statistical practice.
 
@@ -8,11 +7,11 @@ When many people think of the discipline of statistics, they think "data analysi
 
 While aspects of statistical practice are relevant throughout a research project, take note of what is missing from the branches within the discipline of statistics. There is no mention of the research question or the scientific theory the research is based on. Statistical practice is built on top of the science of your field. Your scientific expertise is as crucial to research as statistical practice, and the best research will combine good scientific and good statistical practice. Statistics and scientific research come together as a collaboration between disciplines.
 
-### What is a statistic?
+## What is a statistic?
 
 Statistics is a discipline, but (somewhat confusingly) we also use the word "statistic" to mean a numerical summary that describes a sample. In fact, any numeric value that is calculated from a sample (the data) is a statistic, including the raw data themselves because ${\bf y} = I({\bf y})$, where ${\bf y}$ is the vector of data and $I()$ is the identity function (i.e., the 'do nothing' function). Additional examples of statistics include a difference in means, a mean, a proportion, a median, and frequencies of events.
 
-### Why we use statistics
+## Why we use statistics
 
 We use these statistics (i.e., numerical summaries) in a variety of ways and for a variety of reasons. Three primary reasons we use statistics is to describe, to explain, and to predict. For an excellent discussion on these different objectives and how we can use statistics to meet each, see @tredennick2021.
 
@@ -112,7 +111,7 @@ Unlike experiments, observational studies rarely allow for random assignment. Un
 
 Random selection is used to justify a scope of inference that is wider than only the sampled units. However, any single sample based on random selection can be poorly representative of the population, as you saw in the simulation app you looked at earlier.
 
-#### Other sampling methods
+### Other sampling methods
 
 - **Haphazard sampling** is when the investigator chooses units to sample by some method that doesn't involve taking a statistically random sample. This is often incorrectly referred to as "random", using the word random as it is defined outside of science as "chosen without method or conscious decision". It is difficult to justify a haphazard sample has a scope of inference wider than the sample, and there have been examples that show that someone choosing samples haphazardly can unconsciously bias the result [@zvereva2019_haphaz_sampling].
 
